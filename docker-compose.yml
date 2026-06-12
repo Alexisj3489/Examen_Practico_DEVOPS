@@ -26,12 +26,10 @@ services:
       - db
 
   web:
-    image: ghcr.io/alexisj3489/taller-devops-flask:1.0.0
+    build: .
     container_name: taller_flask
     ports:
       - "5000:5000"
-    command: >
-      sh -c "pip install psycopg2-binary flask && python app.py"
     volumes:
       - .:/app
     depends_on:
