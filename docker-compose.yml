@@ -2,11 +2,11 @@ version: '3.8'
 
 services:
   db:
-    image: postgres:13
+    image: postgres:15  # <--- Actualizado a la versión 15
     environment:
       POSTGRES_DB: devops_db
-      POSTGRES_USER: usuario
-      POSTGRES_PASSWORD: password
+      POSTGRES_USER: usu      # <--- Usuario de la BD
+      POSTGRES_PASSWORD: 12345 # <--- Contraseña de la BD
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
@@ -30,8 +30,8 @@ services:
       APP_VERSION: "1.0.0"
       DB_HOST: "db"
       DB_NAME: "devops_db"
-      DB_USER: "usuario"
-      DB_PASSWORD: "password"
+      DB_USER: "usuario"     
+      DB_PASSWORD: "password"  
     ports:
       - "5000:5000"
     depends_on:
