@@ -27,14 +27,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extraer metadatos y etiquetas (1.0.0 y latest)
+      - name: Extraer metadatos y etiquetas (2.0.0 y latest)
         id: meta
         uses: docker/metadata-action@v4
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
             type=raw,value=latest
-            type=raw,value=1.0.0
+            type=raw,value=2.0.0
 
       - name: Construir y Publicar Imagen Docker
         uses: docker/build-push-action@v4
