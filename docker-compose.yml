@@ -12,6 +12,7 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
   pgadmin:
     image: dpage/pgadmin4
@@ -30,7 +31,7 @@ services:
     ports:
       - "5000:5000"
     command: >
-      sh -c "pip install psycopg2-binary && python app.py"
+      sh -c "pip install psycopg2-binary flask && python app.py"
     volumes:
       - .:/app
     depends_on:
